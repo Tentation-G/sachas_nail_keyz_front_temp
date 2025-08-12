@@ -1,0 +1,284 @@
+@import "variables.scss";
+@import "style.scss";
+
+// Color palette
+
+$white: #FFF;
+$black: #000;
+
+$bg1: #F8D9DA;
+$bg2: #FFEFF2;
+
+$color-touch1: #E1448B;
+$color-touch2: #D297D2;
+
+$base-font-color: #000;
+
+$title-font-size: 48px;
+$subtitle-font-size: 20px;
+
+$base-border-radius: 10px;
+
+// * {
+//     border: solid 1px red;
+// }
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background-color: $bg2;
+    color: $base-font-color;
+    font-family: "K2D";
+}
+
+a {
+    color: $base-font-color;
+    text-decoration: none;
+}
+
+Header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 40px;
+    background-color: $bg1;
+
+    nav {
+        display: flex;
+        justify-content: space-between;
+
+        font-size: 25px;
+
+        div {
+            :not(:last-child) {
+                margin-right: 20px;
+            }
+        }
+    }
+}
+
+main {
+    margin-top: 66px;
+
+    // section {
+    //     border: solid 1px #000;
+    // }
+
+    .main-home-section-one {
+        background-color: $bg1;
+        display: flex;
+        align-items: stretch;
+        flex-wrap: wrap;
+
+        .text-part {
+            display: flex;
+            justify-content: center;
+            width: 70%;
+
+            .text-part-wrapper {
+                display: flex;
+                flex-direction: column;
+                width: fit-content;
+                text-align: center;
+                margin: 50px;
+                gap: 30px;
+
+                .title {
+                    h1 {
+                        color: $black;
+                        font-size: $title-font-size;
+                        font-family: "Barriecito";
+                    }
+                }
+
+                .sub-title {
+                    p {
+                        color: $color-touch1;
+                        font-size: $subtitle-font-size;
+                    }
+                }
+
+                .btn-part {
+                    display: flex;
+                    align-items: stretch;
+                    justify-content: center;
+                    gap: 50px;
+
+                    a {
+                        width: fit-content;
+                        white-space: nowrap;
+                        padding: 10px;
+
+                        color: $white;
+                        border-radius: $base-border-radius;
+
+                        &:first-child {
+                            background-color: $color-touch1;
+                        }
+
+                        &:last-child {
+                            background-color: $color-touch2;
+                        }
+                    }
+                }
+            }
+        }
+
+        .img-part {
+            overflow: hidden;
+            background-color: grey;
+            //position: relative;
+            width: 30%;
+
+            img {
+                //position: absolute;
+                inset: 0; // top/right/bottom/left: 0
+                width: 100%;
+                height: 100%;
+                object-fit: cover; // remplit sans déformer (peut rogner)
+                object-position: center; // centre le cadrage
+                display: block;
+            }
+        }
+    }
+
+    .main-home-section-two {
+        .title {
+            text-align: center;
+            margin: 50px 0;
+            font-family: "Domine";
+            font-size: $title-font-size;
+            width: 100%;
+        }
+
+        .products-wrapper {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 50px;
+
+            .product-item {
+                width: fit-content;
+                text-align: center;
+
+                display: flex;
+                flex-direction: column;
+
+                width: 150px;
+                gap: 20px;
+
+                .img-div {
+                    overflow: hidden;
+                    height: 200px;
+                    background-color: $bg1;
+                    border: none;
+                    border-radius: $base-border-radius;
+
+                    img {
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        object-position: center;
+                        display: block;
+                    }
+                }
+
+                a {
+                    width: 100%;
+                    color: $white;
+                    padding: 10px 0;
+                    border-radius: $base-border-radius;
+                    background-color: $color-touch2;
+                }
+            }
+        }
+    }
+
+    .main-home-section-three {
+        display: flex;
+        background-color: $bg1;
+
+        .text-part {
+            margin: 50px 0;
+            width: 50%;
+            text-align: center;
+
+            .title {
+                font-family: "Domine";
+                font-size: $title-font-size;
+                color: $base-font-color;
+                margin-bottom: 20px;
+            }
+
+            .sub-title {
+                color: $color-touch1;
+                font-size: $subtitle-font-size;
+            }
+        }
+
+        .form-part {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+            form {
+                margin: 50px 0;
+                width: 60%;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+
+                & > * {
+                    border: none;
+                    border-radius: $base-border-radius;
+                }
+
+                input[type= "text"], 
+                input[type= "email"],
+                textarea {
+                    color: $base-font-color;
+                    background-color: $bg2;
+                    padding: 10px;
+                    &::placeholder {
+                        color: $base-font-color;
+                    }
+                }
+
+                textarea {
+                    resize: none;
+                    height: 90px;
+                }
+
+                .add-photo {
+                    background-color: $bg2;
+                    width: fit-content;
+                    padding: 5px;
+                    border: solid 2px $black;
+                    font-size: 13px;
+                }
+
+                button {
+                    color: $white;
+                    padding: 10px 0;
+                    border-radius: $base-border-radius;
+                    background-color: $color-touch1;
+                }
+            }
+        }
+    }
+
+    .main-home-section-four {
+        height: 30vh;
+    }
+}
+
+footer {
+    background-color: $bg1;
+    text-align: center;
+    color: $white;
+    padding: 20px 0;
+}
